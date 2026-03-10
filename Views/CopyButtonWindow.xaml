@@ -1,0 +1,13 @@
+﻿<Window x:Class="mkCopyByDrag.Views.CopyButtonWindow"
+		xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		Title="CopyButton" Height="36" Width="84"
+		WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+		Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize"
+		ShowActivated="False" Focusable="False">
+
+	<Border Background="#EE333333" BorderBrush="#777777" BorderThickness="1" CornerRadius="6" Padding="8,4" 
+			PreviewMouseLeftButtonDown="Border_PreviewMouseLeftButtonDown" Cursor="Hand">
+		<TextBlock Text="📋 コピー" Foreground="White" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+	</Border>
+</Window>

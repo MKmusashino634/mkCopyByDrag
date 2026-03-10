@@ -1,0 +1,51 @@
+﻿<Window x:Class="mkCopyByDrag.Views.MainWindow"
+		xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:tb="clr-namespace:H.NotifyIcon;assembly=H.NotifyIcon.Wpf"
+		Title="mkCopyByDrag App"
+		Height="0" Width="0"
+		WindowStyle="None"
+		AllowsTransparency="True"
+		Background="Transparent"
+		Opacity="0"
+		ShowInTaskbar="False"
+		Closing="Window_Closing">
+		<!--Loaded="Window_Loaded"-->
+
+	<tb:TaskbarIcon
+		x:Name="MyNotifyIcon"
+		IconSource="../z.ico"
+		ToolTipText="貼り付けキー切り替え">
+
+		<tb:TaskbarIcon.ContextMenu>
+			<ContextMenu>
+				<MenuItem	Header="drag_自動コピー"
+							Command="{Binding SetAutoCopyCommand}"
+							IsChecked="{Binding IsAutoCopyMode, Mode=OneWay}"
+							IsCheckable="True"/>
+				<MenuItem	Header="drag_「コピー」ボタン表示"
+							Command="{Binding SetButtonCopyCommand}"
+							IsChecked="{Binding IsButtonCopyMode, Mode=OneWay}"
+							IsCheckable="True"/>
+				<Separator/>
+				<MenuItem	Header="変換キーで貼り付け"
+							Command="{Binding SetHenkanCommand}"
+							IsChecked="{Binding IsHenkanActive, Mode=OneWay}"
+							IsCheckable="True"/>
+
+				<MenuItem	Header="無変換キーで貼り付け"
+							Command="{Binding SetMuhenkanCommand}"
+							IsChecked="{Binding IsMuhenkanActive, Mode=OneWay}"
+							IsCheckable="True"/>
+				<Separator/>
+
+				<MenuItem	Header="トースト設定..."
+							Command="{Binding OpenSettingsCommand}"/>
+				<Separator/>
+
+				<MenuItem	Header="終了"
+							Command="{Binding ExitApplicationCommand}"/>
+			</ContextMenu>
+		</tb:TaskbarIcon.ContextMenu>
+	</tb:TaskbarIcon>
+</Window>

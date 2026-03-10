@@ -1,0 +1,102 @@
+﻿<Window x:Class="mkCopyByDrag.Views.SettingsWindow"
+		xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+		Title="トースト設定" Height="450" Width="350" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+	<Grid Margin="15">
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="Auto"/>
+		</Grid.RowDefinitions>
+
+		<GroupBox Header="動作・位置設定" Margin="0,0,0,10">
+			<StackPanel Margin="5">
+				<TextBlock Text="透過度:"/>
+				<Grid Margin="0,5,0,10">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*"/>
+						<ColumnDefinition Width="60"/>
+					</Grid.ColumnDefinitions>
+					<Slider Grid.Column="0" Minimum="0.1" Maximum="1.0" TickFrequency="0.1" IsSnapToTickEnabled="True" 
+							Value="{Binding ToastOpacity}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+
+					<xctk:DoubleUpDown Grid.Column="1" Minimum="0.1" Maximum="1.0" Increment="0.1" 
+										Value="{Binding ToastOpacity}" FormatString="F1"/>
+				</Grid>
+
+				<TextBlock Text="表示時間 (秒):"/>
+				<Grid Margin="0,5,0,10">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*"/>
+						<ColumnDefinition Width="60"/>
+					</Grid.ColumnDefinitions>
+					<Slider Grid.Column="0" Minimum="0.5" Maximum="5.0" TickFrequency="0.1" IsSnapToTickEnabled="True" 
+							Value="{Binding ToastDisplaySeconds}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+
+					<xctk:DoubleUpDown Grid.Column="1" Minimum="0.5" Maximum="5.0" Increment="0.1" 
+										Value="{Binding ToastDisplaySeconds}" FormatString="F1"/>
+				</Grid>
+
+				<TextBlock Text="フェードアウト開始時間 (秒):"/>
+				<Grid Margin="0,5,0,10">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*"/>
+						<ColumnDefinition Width="60"/>
+					</Grid.ColumnDefinitions>
+					<Slider Grid.Column="0" Minimum="0.0" Maximum="10.0" TickFrequency="0.1" IsSnapToTickEnabled="True" 
+							Value="{Binding ToastFadeOutSeconds}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+
+					<xctk:DoubleUpDown Grid.Column="1" Minimum="0.0" Maximum="10.0" Increment="0.1" 
+										Value="{Binding ToastFadeOutSeconds}" FormatString="F1"/>
+				</Grid>
+
+				<Grid Margin="0,5,0,0">
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*"/>
+						<ColumnDefinition Width="*"/>
+					</Grid.ColumnDefinitions>
+					<StackPanel Grid.Column="0" Margin="0,0,5,0">
+						<TextBlock Text="Xオフセット(px):"/>
+						<TextBox Text="{Binding ToastOffsetX, UpdateSourceTrigger=PropertyChanged}"/>
+					</StackPanel>
+					<StackPanel Grid.Column="1" Margin="5,0,0,0">
+						<TextBlock Text="Yオフセット(px):"/>
+						<TextBox Text="{Binding ToastOffsetY, UpdateSourceTrigger=PropertyChanged}"/>
+					</StackPanel>
+				</Grid>
+			</StackPanel>
+		</GroupBox>
+
+		<GroupBox Header="カラー設定 (パレット・Hex入力対応)" Grid.Row="1" Margin="0,0,0,10">
+			<Grid Margin="5">
+				<Grid.RowDefinitions>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+					<RowDefinition Height="Auto"/>
+				</Grid.RowDefinitions>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="Auto"/>
+					<ColumnDefinition Width="*"/>
+					<ColumnDefinition Width="*"/>
+				</Grid.ColumnDefinitions>
+
+				<TextBlock Grid.Row="0" Grid.Column="1" Text="背景色" TextAlignment="Center" Margin="0,0,0,5"/>
+				<TextBlock Grid.Row="0" Grid.Column="2" Text="文字色" TextAlignment="Center" Margin="0,0,0,5"/>
+
+				<TextBlock Grid.Row="1" Grid.Column="0" Text="情報(Info):" VerticalAlignment="Center" Margin="0,0,10,10"/>
+				<xctk:ColorPicker Grid.Row="1" Grid.Column="1" SelectedColor="{Binding InfoBgColor, UpdateSourceTrigger=PropertyChanged}" UsingAlphaChannel="True" Margin="2,2,5,10"/>
+				<xctk:ColorPicker Grid.Row="1" Grid.Column="2" SelectedColor="{Binding InfoTextColor, UpdateSourceTrigger=PropertyChanged}" UsingAlphaChannel="True" Margin="2,2,0,10"/>
+
+				<TextBlock Grid.Row="2" Grid.Column="0" Text="警告(Warn):" VerticalAlignment="Center" Margin="0,0,10,10"/>
+				<xctk:ColorPicker Grid.Row="2" Grid.Column="1" SelectedColor="{Binding WarningBgColor, UpdateSourceTrigger=PropertyChanged}" UsingAlphaChannel="True" Margin="2,2,5,10"/>
+				<xctk:ColorPicker Grid.Row="2" Grid.Column="2" SelectedColor="{Binding WarningTextColor, UpdateSourceTrigger=PropertyChanged}" UsingAlphaChannel="True" Margin="2,2,0,10"/>
+
+				<TextBlock Grid.Row="3" Grid.Column="0" Text="エラー(Err):" VerticalAlignment="Center" Margin="0,0,10,0"/>
+				<xctk:ColorPicker Grid.Row="3" Grid.Column="1" SelectedColor="{Binding ErrorBgColor, UpdateSourceTrigger=PropertyChanged}" UsingAlphaChannel="True" Margin="2,2,5,2"/>
+				<xctk:ColorPicker Grid.Row="3" Grid.Column="2" SelectedColor="{Binding ErrorTextColor, UpdateSourceTrigger=PropertyChanged}" UsingAlphaChannel="True" Margin="2,2,0,2"/>
+			</Grid>
+		</GroupBox>
+	</Grid>
+</Window>
